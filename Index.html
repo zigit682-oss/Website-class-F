@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Permissions-Policy" content="camera=*, microphone=*">
+<title>Kelas Firate — Sejarah & Kenangan</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#131c31; --panel2:#1a2740; --line:#24314d;
+    --text:#e6edf7; --muted:#8fa3c0; --accent:#4f8cff; --accent2:#7c5cff; --danger:#ef4444;
+    --discord-sidebar:#0f1829; --discord-member:#101a2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #1b2a4a 0%, var(--bg) 60%) no-repeat, var(--bg);
+    color:var(--text); min-height:100vh; padding-bottom:70px;
+    transition:background-color .4s;
+  }
+  body.has-wallpaper{
+    background-color:#0b1120;
+    background-image:
+      linear-gradient(rgba(11,17,32,.72), rgba(11,17,32,.85)),
+      var(--wallpaper) !important;
+    background-size:cover, cover !important;
+    background-position:center center, center center !important;
+    background-attachment:scroll, fixed !important;
+    background-repeat:no-repeat, no-repeat !important;
+  }
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 18px; background:rgba(11,17,32,.85);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px}
+  .brand .dot{
+    width:36px; height:36px; border-radius:10px; overflow:hidden;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid; place-items:center; font-size:16px; flex-shrink:0;
+  }
+  .brand .dot img{width:100%; height:100%; object-fit:cover}
+  .brand small{display:block; font-weight:400; font-size:11px; color:var(--muted)}
+
+  button{font-family:inherit; cursor:pointer; border:none; border-radius:10px; font-size:14px; font-weight:600; transition:.18s}
+  .btn{padding:9px 16px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff}
+  .btn:hover{filter:brightness(1.12); transform:translateY(-1px)}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--panel2); transform:none}
+  .btn:disabled{opacity:.6; cursor:not-allowed; transform:none}
+
+  main{max-width:1100px; margin:0 auto; padding:24px 18px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px;
+    padding:22px; margin-bottom:22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .card h2{font-size:18px; margin-bottom:14px; display:flex; align-items:center; gap:8px}
+  .card h3{font-size:14px; margin:18px 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
+  .card h2 span.ic{font-size:20px}
+
+  #historyText{color:#c3d1e6; line-height:1.85; font-size:15px; white-space:pre-wrap}
+  #historyEdit{
+    width:100%; min-height:200px; resize:vertical; background:var(--panel2); color:var(--text);
+    border:1px solid var(--line); border-radius:12px; padding:14px; font-family:inherit; font-size:15px; line-height:1.7;
+  }
+  .edit-actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+
+  #adminPanel{border:1px dashed rgba(79,140,255,.45); background:linear-gradient(180deg, rgba(79,140,255,.07), transparent)}
+  .form-row{display:flex; flex-direction:column; gap:8px; margin-bottom:14px}
+  label{font-size:13px; color:var(--muted); font-weight:600}
+  input[type=text], input[type=password], input[type=date], input[type=file]{
+    width:100%; background:var(--panel2); color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:11px 13px; font-family:inherit; font-size:14px;
+  }
+  input[type=file]{padding:9px}
+  input:focus{outline:none; border-color:var(--accent)}
+
+  #previewWrap{
+    display:flex; align-items:center; gap:14px; padding:12px; margin-bottom:14px;
+    background:var(--panel2); border:1px solid var(--line); border-radius:12px;
+  }
+  #previewImg{width:90px; height:90px; object-fit:cover; border-radius:10px; border:1px solid var(--line); background:#0a1223}
+  #previewInfo{font-size:13px; color:var(--muted); line-height:1.5}
+  #previewInfo b{color:var(--text)}
+
+  #wallpaperPreviewWrap{
+    position:relative; margin-bottom:8px; border-radius:12px; overflow:hidden;
+    border:1px solid var(--line); background:#0a1223;
+    aspect-ratio:16/8;
+  }
+  #wallpaperPreview{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  #wallpaperPreviewWrap .wp-badge{
+    position:absolute; top:8px; left:8px;
+    background:rgba(0,0,0,.65); color:#fff; padding:4px 10px;
+    border-radius:6px; font-size:11px; font-weight:600;
+    backdrop-filter:blur(6px);
+  }
+  #wallpaperPreviewWrap .wp-info{
+    position:absolute; bottom:8px; left:8px; right:8px;
+    background:linear-gradient(transparent, rgba(0,0,0,.75));
+    padding:8px 10px 4px; color:#fff; font-size:12px;
+    text-shadow:0 1px 2px #000;
+  }
+  #wallpaperEmpty{
+    padding:26px 16px; text-align:center; border:2px dashed var(--line);
+    border-radius:12px; color:var(--muted); font-size:13px; margin-bottom:8px;
+  }
+  #wallpaperEmpty .icon{font-size:32px; display:block; margin-bottom:6px; opacity:.7}
+
+  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px}
+  .photo{
+    background:var(--panel2); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; display:flex; flex-direction:column; transition:.2s;
+  }
+  .photo:hover{transform:translateY(-3px); border-color:var(--accent)}
+  .photo img{width:100%; height:160px; object-fit:cover; display:block; cursor:zoom-in; background:#0a1223}
+  .photo figcaption{padding:11px 13px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .photo .cap{font-size:14px; font-weight:600; line-height:1.4}
+  .photo .meta{font-size:12px; color:var(--muted)}
+  .photo .del{
+    align-self:flex-start; margin-top:auto; background:rgba(239,68,68,.15); color:#ff8b8b;
+    padding:6px 12px; font-size:12px; border:1px solid rgba(239,68,68,.35);
+  }
+  .photo .del:hover{background:var(--danger); color:#fff}
+  .empty{color:var(--muted); font-size:14px; padding:14px 0}
+
+  .overlay{position:fixed; inset:0; z-index:100; background:rgba(4,8,18,.78); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto}
+  .overlay.hidden{display:none}
+  .modal{width:100%; max-width:400px; background:var(--panel); border:1px solid var(--line);
+    border-radius:20px; padding:26px 24px; box-shadow:0 25px 60px rgba(0,0,0,.55); animation:pop .22s ease}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h3{font-size:19px; margin-bottom:4px}
+  .modal p.sub{font-size:13px; color:var(--muted); margin-bottom:18px}
+  .modal .form-row{margin-bottom:12px}
+  .modal .btn{width:100%; padding:12px; margin-top:6px}
+  .err{color:#ff8080; font-size:13px; min-height:18px; margin-top:8px}
+  .hint{font-size:12px; color:var(--muted); text-align:center; margin-top:14px}
+
+  .login-tabs{
+    display:flex; gap:4px; margin-bottom:18px;
+    background:var(--panel2); padding:4px; border-radius:10px; border:1px solid var(--line);
+  }
+  .login-tab{flex:1; padding:9px 8px; background:transparent; color:var(--muted);
+    font-size:13px; border-radius:7px; font-weight:600}
+  .login-tab:hover{color:var(--text)}
+  .login-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff}
+
+  .login-prompt{
+    padding:36px 20px; text-align:center;
+    background:var(--panel2); border:1px dashed var(--line); border-radius:12px;
+  }
+  .login-prompt .icon{font-size:36px; margin-bottom:10px; opacity:.7}
+  .login-prompt p{font-size:14px; color:var(--muted); margin-bottom:16px; line-height:1.6}
+
+  #lightbox{
+    position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.94);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  #lightbox.hidden{display:none}
+  #lightboxViewport{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; cursor:grab; touch-action:none;
+    user-select:none; -webkit-user-select:none;
+  }
+  #lightboxViewport.dragging{cursor:grabbing}
+  #lightboxImg{
+    max-width:90vw; max-height:85vh; width:auto; height:auto;
+    border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.7);
+    transform-origin:center center; transition:transform .05s linear;
+    user-select:none; -webkit-user-drag:none; pointer-events:auto;
+    will-change:transform; display:block;
+  }
+  #lightboxClose{
+    position:absolute; top:18px; right:18px; z-index:12;
+    width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.14); color:#fff; font-size:22px;
+    display:grid; place-items:center; backdrop-filter:blur(8px);
+  }
+  #lightboxClose:hover{background:rgba(239,68,68,.85)}
+  #zoomControls{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    display:flex; gap:6px; align-items:center;
+    background:rgba(10,16,28,.85);
+    padding:8px 10px; border-radius:14px;
+    border:1px solid var(--line); backdrop-filter:blur(10px); z-index:12;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  #zoomControls button{
+    width:40px; height:40px; border-radius:10px;
+    background:rgba(255,255,255,.08); color:#fff; font-size:20px;
+    display:grid; place-items:center; line-height:1;
+  }
+  #zoomControls button:hover{background:rgba(79,140,255,.35)}
+  #zoomControls button:active{transform:scale(.94)}
+  #zoomLabel{
+    min-width:60px; padding:0 8px; color:#fff; font-size:13px; font-weight:700;
+    text-align:center; letter-spacing:.4px; user-select:none;
+  }
+  #lightboxHint{
+    position:absolute; top:22px; left:50%; transform:translateX(-50%);
+    color:rgba(255,255,255,.55); font-size:12px;
+    background:rgba(0,0,0,.45); padding:6px 14px; border-radius:8px;
+    z-index:11; pointer-events:none; backdrop-filter:blur(6px);
+  }
+  @media (max-width:600px){
+    #lightboxHint{font-size:11px; padding:5px 10px; max-width:90%; text-align:center}
+    #zoomControls button{width:36px;height:36px;font-size:18px}
+    #zoomLabel{min-width:50px; font-size:12px}
+    #lightboxClose{top:12px; right:12px; width:40px; height:40px}
+  }
+
+  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#1c7a45; color:#fff; padding:12px 22px; border-radius:12px; font-size:14px; font-weight:600;
+    opacity:0; pointer-events:none; transition:.3s; z-index:300; max-width:90%; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .toast.error{background:#b3261e}
+  .hidden{display:none !important}
+
+  .poll{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px}
+  .poll-question{font-weight:700; font-size:15px; margin-bottom:6px}
+  .poll-info{font-size:12px; color:var(--muted); margin-bottom:12px}
+  .poll-choices{display:flex; flex-direction:column; gap:8px; margin-bottom:12px}
+  .poll-choice{display:flex; align-items:center; gap:10px; padding:10px 12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; font-size:14px}
+  .poll-choice:hover{border-color:var(--accent)}
+  .poll-choice input{width:auto; accent-color:var(--accent)}
+  .poll-result{margin-bottom:8px}
+  .poll-result-text{font-size:13px; margin-bottom:4px}
+  .poll-bar{height:8px; background:var(--panel); border-radius:4px; overflow:hidden}
+  .poll-bar-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s}
+  .poll-count{font-size:11px; color:var(--muted); margin-top:3px}
+  .poll-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+
+  .discord-layout{
+    display:grid; grid-template-columns:210px 1fr 170px;
+    height:560px; background:var(--panel2); border-radius:14px;
+    overflow:hidden; border:1px solid var(--line);
+  }
+  .discord-sidebar{background:var(--discord-sidebar); display:flex; flex-direction:column; border-right:1px solid var(--line)}
+  .server-header{padding:14px 16px; font-weight:700; font-size:14px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px}
+  .channel-category{padding:12px 16px 6px; font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:.5px}
+  .channel-list{flex:1; overflow-y:auto; padding:0 8px}
+  .channel-item{padding:8px 12px; margin-bottom:2px; border-radius:6px; cursor:pointer;
+    font-size:14px; color:var(--muted); display:flex; align-items:center; gap:6px;
+    transition:.15s; justify-content:space-between}
+  .channel-item:hover{background:rgba(255,255,255,.05); color:var(--text)}
+  .channel-item.active{background:rgba(79,140,255,.18); color:var(--text); font-weight:600}
+  .channel-item .ch-name{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .channel-item .del-ch{background:transparent; color:#ff8b8b; padding:0 4px; font-size:14px; opacity:0; transition:.15s}
+  .channel-item:hover .del-ch{opacity:1}
+  .add-channel-btn{margin:8px; padding:9px; background:transparent; color:var(--muted);
+    border:1px dashed var(--line); border-radius:8px; font-size:13px}
+  .add-channel-btn:hover{background:var(--panel2); color:var(--text); border-color:var(--accent)}
+  .voice-panel{border-top:1px solid var(--line); padding:10px}
+  .voice-panel-header{font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; margin-bottom:8px; letter-spacing:.5px}
+  .join-voice-btn{width:100%; padding:10px; background:rgba(34,197,94,.15); color:#4ade80;
+    border:1px solid rgba(34,197,94,.35); border-radius:8px; font-size:13px}
+  .join-voice-btn:hover{background:rgba(34,197,94,.25)}
+  .join-voice-btn.active{background:#22c55e; color:#fff; border-color:#22c55e}
+
+  .discord-main{display:flex; flex-direction:column; background:var(--panel); min-width:0}
+  .channel-header{padding:12px 18px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .channel-header .ch-title{font-weight:700; font-size:15px}
+  .call-btn{padding:8px 14px; background:rgba(34,197,94,.15); color:#4ade80;
+    border:1px solid rgba(34,197,94,.4); font-size:13px}
+  .call-btn:hover{background:rgba(34,197,94,.3)}
+  .call-btn.active{background:#22c55e; color:#fff}
+
+  .chat-messages{flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px}
+  .chat-msg{display:flex; gap:10px; align-items:flex-start}
+  .chat-avatar{width:36px; height:36px; border-radius:50%; flex-shrink:0;
+    display:grid; place-items:center; font-weight:700; color:#fff; font-size:14px}
+  .chat-body{flex:1; min-width:0}
+  .chat-head{display:flex; gap:8px; align-items:center; margin-bottom:3px; flex-wrap:wrap}
+  .chat-head b{font-size:14px; color:var(--text)}
+  .badge{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
+    padding:1px 7px; border-radius:6px; font-size:10px; font-weight:700}
+  .badge.member{background:linear-gradient(135deg,#22c55e,#16a34a)}
+  .chat-time{color:var(--muted); font-size:11px; margin-left:auto}
+  .chat-text{color:#c3d1e6; font-size:14px; white-space:pre-wrap; word-break:break-word; line-height:1.5}
+
+  .chat-input-row{display:flex; gap:8px; padding:12px 18px; border-top:1px solid var(--line); background:var(--panel)}
+  .chat-input-row input{flex:1}
+
+  .discord-members{background:var(--discord-member); border-left:1px solid var(--line); overflow-y:auto}
+  .members-header{padding:14px 14px 8px; font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:.5px}
+  .member-item{padding:6px 12px; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)}
+  .member-dot{width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 6px #22c55e; flex-shrink:0}
+  .member-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .member-name.self{color:var(--text); font-weight:600}
+
+  .call-overlay{position:fixed; inset:0; z-index:250; background:rgba(4,8,18,.96);
+    display:flex; align-items:center; justify-content:center; padding:16px}
+  .call-window{width:100%; max-width:900px; background:var(--panel);
+    border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    display:flex; flex-direction:column; max-height:90vh}
+  .call-header{padding:14px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line)}
+  .call-header span{font-weight:700; font-size:15px}
+  .call-header .close-x{width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.1);
+    color:#fff; font-size:18px; display:grid; place-items:center}
+  .call-videos{flex:1; display:grid; gap:10px; padding:16px; overflow-y:auto;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    background:#050a14; min-height:260px; max-height:60vh}
+  .call-video-wrap{position:relative; border-radius:12px; overflow:hidden;
+    background:#0a1223; aspect-ratio:16/10; border:1px solid var(--line)}
+  .call-video-wrap video{width:100%; height:100%; object-fit:cover; display:block}
+  .call-video-label{position:absolute; bottom:8px; left:8px;
+    background:rgba(0,0,0,.6); padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600}
+  .call-video-empty{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:8px; color:var(--muted); font-size:13px}
+  .call-video-empty .big-avatar{width:60px; height:60px; border-radius:50%; display:grid; place-items:center;
+    font-size:24px; font-weight:700; color:#fff}
+  .call-controls{padding:16px; display:flex; gap:12px; justify-content:center;
+    border-top:1px solid var(--line); background:var(--panel2)}
+  .call-ctrl{width:52px; height:52px; border-radius:50%; font-size:22px;
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    display:grid; place-items:center}
+  .call-ctrl:hover{background:var(--panel2)}
+  .call-ctrl.muted{background:rgba(239,68,68,.2); border-color:var(--danger); color:#ff8b8b}
+  .call-ctrl.end{background:var(--danger); color:#fff; border-color:var(--danger)}
+  .call-ctrl.end:hover{filter:brightness(1.15)}
+
+  .member-table{width:100%; border-collapse:collapse; font-size:13px}
+  .member-table th{text-align:left; color:var(--muted); padding:6px; font-weight:600}
+  .member-table td{padding:6px; border-top:1px solid var(--line); vertical-align:middle}
+  .member-table code{background:var(--panel2); padding:2px 6px; border-radius:5px; font-size:12px}
+  .member-actions{display:flex; gap:4px; flex-wrap:wrap}
+
+  #siteLogoPreview{width:64px; height:64px; border-radius:12px; object-fit:cover;
+    border:1px solid var(--line); background:#0a1223}
+  .site-preview-row{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+
+  @media (max-width:900px){
+    .discord-layout{grid-template-columns:1fr; height:auto}
+    .discord-sidebar{display:none}
+    .discord-members{display:none}
+    .chat-messages{height:340px}
+  }
+  @media (max-width:600px){
+    .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .brand small{font-size:10px}
+    .brand{font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="brand">
+    <div class="dot" id="brandDot">🎓</div>
+    <div>
+      <span class="brand-name" id="brandName">Kelas Firate</span>
+      <small>Sejarah &amp; Kenangan</small>
+    </div>
+  </div>
+  <div id="authArea"></div>
+</header>
+
+<main>
+
+  <!-- SEJARAH -->
+  <section class="card">
+    <h2><span class="ic">📖</span> Sejarah Kelas</h2>
+    <div id="historyText"></div>
+    <div id="historyEditWrap" class="hidden">
+      <textarea id="historyEdit"></textarea>
+      <div class="edit-actions">
+        <button class="btn" id="saveHistory">Simpan</button>
+        <button class="btn ghost" id="cancelHistory">Batal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN PANEL ================= -->
+  <section class="card hidden" id="adminPanel">
+    <h2><span class="ic">⚙️</span> Panel Admin</h2>
+
+    <h3>Pengaturan Situs</h3>
+    <form id="siteForm">
+      <div class="form-row">
+        <label>Nama Website</label>
+        <input type="text" id="siteNameInput" placeholder="Kelas Firate" maxlength="40">
+      </div>
+
+      <div class="site-preview-row">
+        <img id="siteLogoPreview" src="" alt="Logo" style="display:none">
+        <div style="flex:1">
+          <label style="display:block;margin-bottom:6px">Logo Website</label>
+          <input type="file" id="siteLogoInput" accept="image/*">
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+
+      <h3 style="margin-top:0">🖼️ Wallpaper Website</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.5">
+        Ganti latar belakang website dengan gambar favoritmu. Otomatis diberi lapisan gelap
+        agar teks tetap terbaca. Hanya admin yang bisa mengubah ini.
+      </p>
+
+      <div id="wallpaperEmpty">
+        <span class="icon">🌌</span>
+        Belum ada wallpaper · memakai latar default
+      </div>
+
+      <div id="wallpaperPreviewWrap" style="display:none">
+        <span class="wp-badge">🖼️ Wallpaper Aktif</span>
+        <img id="wallpaperPreview" alt="Wallpaper preview">
+        <div class="wp-info">Tampil di seluruh halaman website</div>
+      </div>
+
+      <div class="form-row" style="margin-top:10px">
+        <label>Upload Wallpaper Baru</label>
+        <input type="file" id="wallpaperInput" accept="image/*">
+        <p style="font-size:11px; color:var(--muted); margin-top:4px">
+          Rekomendasi: gambar landscape (lebar ≥ 1200px). Ukuran otomatis dikompres.
+        </p>
+      </div>
+
+      <div class="edit-actions" style="flex-wrap:wrap">
+        <button class="btn" type="submit">Simpan Nama</button>
+        <button type="button" class="btn ghost" id="resetLogoBtn">Hapus Logo</button>
+        <button type="button" class="btn ghost" id="resetWallpaperBtn">Hapus Wallpaper</button>
+      </div>
+    </form>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3>Tambah Foto Kenangan</h3>
+    <form id="uploadForm">
+      <div class="form-row">
+        <label>Pilih Foto (satu per satu)</label>
+        <input type="file" id="photoInput" accept="image/*" required>
+      </div>
+      <div id="previewWrap" class="hidden">
+        <img id="previewImg" alt="Preview">
+        <div id="previewInfo"><b id="previewName">—</b><br><span id="previewSize">—</span></div>
+      </div>
+      <div class="form-row">
+        <label>Keterangan / Caption</label>
+        <input type="text" id="captionInput" placeholder="Contoh: Bukber kelas Firate 2024" maxlength="80">
+      </div>
+      <div class="form-row">
+        <label>Tanggal Kenangan</label>
+        <input type="date" id="dateInput">
+      </div>
+      <button class="btn" type="submit" id="uploadBtn">Tambah Foto</button>
+    </form>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3>Buat Polling Baru</h3>
+    <form id="pollForm">
+      <div class="form-row">
+        <label>Pertanyaan / Masalah</label>
+        <input type="text" id="pollQuestion" placeholder="Contoh: Kapan kita adakan study tour?" maxlength="120" required>
+      </div>
+      <div class="form-row"><label>Opsi 1</label><input type="text" id="pollOpt1" placeholder="Opsi pertama" maxlength="80" required></div>
+      <div class="form-row"><label>Opsi 2</label><input type="text" id="pollOpt2" placeholder="Opsi kedua" maxlength="80" required></div>
+      <div class="form-row"><label>Opsi 3 (opsional)</label><input type="text" id="pollOpt3" placeholder="Opsi ketiga" maxlength="80"></div>
+      <div class="form-row"><label>Opsi 4 (opsional)</label><input type="text" id="pollOpt4" placeholder="Opsi keempat" maxlength="80"></div>
+      <button class="btn" type="submit">Buat Polling</button>
+    </form>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3>Kelola Siswa/Siswi (25 orang)</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:10px">
+      Total: 20 laki-laki, 5 perempuan. Klik <b>Edit</b> untuk mengubah nama, username, dan password. Klik <b>Reset</b> untuk mengembalikan password ke default.
+    </p>
+    <div id="memberList" style="max-height:380px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:4px"></div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3>Ganti Password Admin</h3>
+    <form id="passForm">
+      <div class="form-row"><label>Password Lama</label><input type="password" id="oldPass" placeholder="••••••••" required></div>
+      <div class="form-row"><label>Password Baru</label><input type="password" id="newPass" placeholder="Minimal 4 karakter" required minlength="4"></div>
+      <button class="btn ghost" type="submit">Simpan Password Baru</button>
+    </form>
+  </section>
+
+  <!-- ================= POLLING ================= -->
+  <section class="card" id="pollsSection">
+    <h2><span class="ic">📊</span> Polling Penyelesaian Masalah</h2>
+    <div id="pollsLoginPrompt" class="login-prompt hidden">
+      <div class="icon">🔒</div>
+      <p>Login terlebih dahulu<br>untuk melihat dan mengikuti polling.</p>
+      <button class="btn" data-open-login>Login Sekarang</button>
+    </div>
+    <div id="pollsContent" class="hidden">
+      <p style="font-size:13px; color:var(--muted); margin-bottom:16px">
+        Satu orang satu suara. Pilih opsi lalu kirim suara. Hasil muncul setelah kamu memilih atau polling ditutup.
+      </p>
+      <div id="pollsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ================= DISCORD-LIKE CHAT ================= -->
+  <section class="card" id="chatSection" style="padding:14px">
+    <h2 style="padding:0 8px"><span class="ic">💬</span> Obrolan Santai Kelas Firate</h2>
+    <div id="chatLoginPrompt" class="login-prompt hidden">
+      <div class="icon">🔒</div>
+      <p>Login terlebih dahulu<br>untuk ikut obrolan santai &amp; panggilan video.</p>
+      <button class="btn" data-open-login>Login Sekarang</button>
+    </div>
+    <div id="chatContent" class="hidden">
+      <div class="discord-layout">
+        <aside class="discord-sidebar">
+          <div class="server-header">🎓 Kelas Firate</div>
+          <div class="channel-category">Saluran Teks</div>
+          <div class="channel-list" id="channelList"></div>
+          <button class="add-channel-btn" id="addChannelBtn">+ Saluran Baru</button>
+          <div class="voice-panel">
+            <div class="voice-panel-header">🔊 Panggilan Suara</div>
+            <button class="join-voice-btn" id="joinVoiceBtn">🎤 Bergabung Panggilan</button>
+          </div>
+        </aside>
+
+        <div class="discord-main">
+          <div class="channel-header">
+            <span class="ch-title" id="currentChannelName"># umum</span>
+            <button class="call-btn" id="startCallBtn">📞 Panggilan</button>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Tulis pesan..." maxlength="500" autocomplete="off" required>
+            <button class="btn" type="submit">Kirim</button>
+          </form>
+        </div>
+
+        <aside class="discord-members">
+          <div class="members-header">Anggota Kelas</div>
+          <div id="membersList"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERI ================= -->
+  <section class="card">
+    <h2><span class="ic">🖼️</span> Galeri Kenangan</h2>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px">
+      Klik foto untuk memperbesar. Di dalam viewer: <b>scroll</b> atau <b>pinch</b> untuk zoom,
+      <b>drag</b> untuk menggeser, <b>double-click</b> untuk toggle zoom, tombol <b>+/−/↺</b> di bawah.
+    </p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+</main>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="overlay hidden" id="loginModal">
+  <form class="modal" id="loginForm">
+    <h3>Login</h3>
+    <p class="sub">Pilih tipe akun, lalu masukkan kredensial</p>
+    <div class="login-tabs">
+      <button type="button" class="login-tab active" data-login-tab="admin">👑 Admin</button>
+      <button type="button" class="login-tab" data-login-tab="siswa">🎓 Siswa/Siswi</button>
+    </div>
+    <div class="form-row">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" required>
+    </div>
+    <div class="form-row">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">Masuk</button>
+    <div class="err" id="loginErr"></div>
+    <p class="hint" style="margin-top:14px"><a href="#" id="closeLogin" style="color:var(--muted)">Tutup</a></p>
+  </form>
+</div>
+
+<!-- ================= EDIT MEMBER MODAL ================= -->
+<div class="overlay hidden" id="editMemberModal">
+  <form class="modal" id="editMemberForm">
+    <h3>Edit Data Siswa</h3>
+    <p class="sub">Ubah nama, username, atau password siswa ini.</p>
+    <input type="hidden" id="editMemberIdx">
+    <div class="form-row">
+      <label>Nama Lengkap</label>
+      <input type="text" id="editMemberName" required maxlength="40" placeholder="Contoh: Ahmad">
+    </div>
+    <div class="form-row">
+      <label>Username (untuk login)</label>
+      <input type="text" id="editMemberUsername" required maxlength="20" placeholder="contoh: ahmad" pattern="[a-zA-Z0-9_.]+">
+    </div>
+    <div class="form-row">
+      <label>Password</label>
+      <input type="text" id="editMemberPassword" required minlength="4" maxlength="40" placeholder="Minimal 4 karakter">
+    </div>
+    <div class="err" id="editMemberErr"></div>
+    <div style="display:flex; gap:10px; margin-top:14px">
+      <button type="submit" class="btn" style="flex:1">Simpan</button>
+      <button type="button" class="btn ghost" id="cancelEditMember" style="flex:1">Batal</button>
+    </div>
+  </form>
+</div>
+
+<!-- ================= CALL OVERLAY ================= -->
+<div class="call-overlay hidden" id="callOverlay">
+  <div class="call-window">
+    <div class="call-header">
+      <span>📞 Panggilan Suara & Video</span>
+      <button class="close-x" id="callCloseBtn">✕</button>
+    </div>
+    <div class="call-videos" id="callVideos"></div>
+    <div class="call-controls">
+      <button class="call-ctrl" id="toggleMicBtn" title="Mute/Unmute Mic">🎤</button>
+      <button class="call-ctrl" id="toggleCamBtn" title="Matikan/Nyalakan Kamera">📷</button>
+      <button class="call-ctrl end" id="endCallBtn" title="Akhiri Panggilan">📞</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX WITH ZOOM ================= -->
+<div id="lightbox" class="hidden">
+  <div id="lightboxHint">Scroll / pinch untuk zoom · Drag untuk geser · Double-click toggle</div>
+  <div id="lightboxViewport"><img id="lightboxImg" src="" alt=""></div>
+  <button id="lightboxClose" title="Tutup (Esc)">✕</button>
+  <div id="zoomControls">
+    <button id="zoomOut" title="Perkecil (-)">−</button>
+    <div id="zoomLabel">100%</div>
+    <button id="zoomIn" title="Perbesar (+)">+</button>
+    <button id="zoomReset" title="Reset (0)">↺</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   KONFIGURASI DEFAULT
+   ===================================================================== */
+const DEFAULT_ADMIN = { username: 'admin', password: 'admin123' };
+const DEFAULT_SITE = { name: 'Kelas Firate', logo: null, wallpaper: null };
+
+const DEFAULT_HISTORY =
+`Kelas Firate terbentuk dari perpaduan siswa-siswi yang datang dari
+berbagai latar belakang yang berbeda.
+
+Awalnya kami semua saling tidak mengenal. Hari-hari pertama dipenuhi
+rasa canggung, sampai akhirnya kegiatan sekolah dan acara kebersamaan
+membuat kami mulai akrab satu sama lain.
+
+Seiring berjalannya waktu, Kelas Firate tumbuh menjadi keluarga kedua.
+Kami belajar bersama, tertawa bersama, dan melewati berbagai ujian
+suka maupun duka. Setiap momen kecil yang kami lalui menjadi bagian
+dari cerita yang tidak akan pernah terlupakan.
+
+Halaman ini dibuat sebagai kenangan — agar setiap foto dan cerita
+yang tersimpan di sini bisa mengingatkan kami pada masa-masa indah
+di dalam Kelas Firate.`;
+
+const DEFAULT_MEMBERS = [
+  { username: 'ahmad',  password: 'firate01', name: 'Ahmad',  gender: 'L' },
+  { username: 'budi',   password: 'firate02', name: 'Budi',   gender: 'L' },
+  { username: 'candra', password: 'firate03', name: 'Candra', gender: 'L' },
+  { username: 'dimas',  password: 'firate04', name: 'Dimas',  gender: 'L' },
+  { username: 'eko',    password: 'firate05', name: 'Eko',    gender: 'L' },
+  { username: 'fajar',  password: 'firate06', name: 'Fajar',  gender: 'L' },
+  { username: 'galih',  password: 'firate07', name: 'Galih',  gender: 'L' },
+  { username: 'hendra', password: 'firate08', name: 'Hendra', gender: 'L' },
+  { username: 'indra',  password: 'firate09', name: 'Indra',  gender: 'L' },
+  { username: 'joko',   password: 'firate10', name: 'Joko',   gender: 'L' },
+  { username: 'kevin',  password: 'firate11', name: 'Kevin',  gender: 'L' },
+  { username: 'lukman', password: 'firate12', name: 'Lukman', gender: 'L' },
+  { username: 'nanda',  password: 'firate13', name: 'Nanda',  gender: 'L' },
+  { username: 'oki',    password: 'firate14', name: 'Oki',    gender: 'L' },
+  { username: 'putra',  password: 'firate15', name: 'Putra',  gender: 'L' },
+  { username: 'rizki',  password: 'firate16', name: 'Rizki',  gender: 'L' },
+  { username: 'surya',  password: 'firate17', name: 'Surya',  gender: 'L' },
+  { username: 'taufik', password: 'firate18', name: 'Taufik', gender: 'L' },
+  { username: 'yusuf',  password: 'firate19', name: 'Yusuf',  gender: 'L' },
+  { username: 'adit',   password: 'firate20', name: 'Adit',   gender: 'L' },
+  { username: 'sari',   password: 'firate21', name: 'Sari',   gender: 'P' },
+  { username: 'dewi',   password: 'firate22', name: 'Dewi',   gender: 'P' },
+  { username: 'rina',   password: 'firate23', name: 'Rina',   gender: 'P' },
+  { username: 'maya',   password: 'firate24', name: 'Maya',   gender: 'P' },
+  { username: 'ayu',    password: 'firate25', name: 'Ayu',    gender: 'P' }
+];
+
+const DEFAULT_CHANNELS = [
+  { id: 'umum',    name: 'umum',    desc: 'Obrolan umum' },
+  { id: 'masalah', name: 'masalah', desc: 'Diskusi penyelesaian masalah' },
+  { id: 'random',  name: 'random',  desc: 'Obrolan bebas' }
+];
+
+/* =====================================================================
+   HELPER
+   ===================================================================== */
+const $ = (s) => document.querySelector(s);
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function formatDate(s) {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  if (!y) return s;
+  return new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function formatTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  if (sameDay) return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+function formatBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
+}
+function getInitials(name) {
+  return String(name).split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || '?';
+}
+function getAvatarColor(username) {
+  let hash = 0;
+  const s = String(username);
+  for (let i = 0; i < s.length; i++) hash = s.charCodeAt(i) + ((hash << 5) - hash);
+  return `hsl(${Math.abs(hash) % 360}, 60%, 50%)`;
+}
+let toastTimer = null;
+function toast(msg, isError = false) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+
+/* =====================================================================
+   SESSION & AUTH
+   ===================================================================== */
+let session = loadSession();
+function loadSession() {
+  try { const raw = sessionStorage.getItem('kf_session'); return raw ? JSON.parse(raw) : null; }
+  catch { return null; }
+}
+function saveSession(s) {
+  if (s) sessionStorage.setItem('kf_session', JSON.stringify(s));
+  else sessionStorage.removeItem('kf_session');
+}
+function isAdminUser() { return !!session && session.role === 'admin'; }
+function isLoggedIn() { return !!session; }
+
+function getAdmin() {
+  try {
+    const raw = localStorage.getItem('kk_admin');
+    if (!raw) return { ...DEFAULT_ADMIN };
+    const o = JSON.parse(raw);
+    return { username: o.username || DEFAULT_ADMIN.username, password: o.password || DEFAULT_ADMIN.password };
+  } catch { return { ...DEFAULT_ADMIN }; }
+}
+function setAdmin(u, p) { localStorage.setItem('kk_admin', JSON.stringify({ username: u, password: p })); }
+
+function tryLogin(username, password) {
+  const admin = getAdmin();
+  if (username === admin.username && password === admin.password) {
+    return { role: 'admin', username, name: admin.username };
+  }
+  const members = getMembers();
+  const m = members.find((x) => x.username === username && x.password === password);
+  if (m) return { role: 'member', username: m.username, name: m.name, gender: m.gender };
+  return null;
+}
+
+/* =====================================================================
+   SITE CONFIG
+   ===================================================================== */
+function getSite() {
+  try {
+    const raw = localStorage.getItem('kf_site');
+    if (!raw) return { ...DEFAULT_SITE };
+    const s = JSON.parse(raw);
+    return {
+      name: s.name || DEFAULT_SITE.name,
+      logo: s.logo || null,
+      wallpaper: s.wallpaper || null
+    };
+  } catch { return { ...DEFAULT_SITE }; }
+}
+function saveSite(s) {
+  try {
+    localStorage.setItem('kf_site', JSON.stringify(s));
+    return true;
+  } catch (e) {
+    throw new Error('Penyimpanan penuh. Hapus wallpaper/foto lama dulu.');
+  }
+}
+
+function applySite() {
+  const site = getSite();
+  document.title = site.name + ' — Sejarah & Kenangan';
+  const nameEl = $('#brandName');
+  if (nameEl) nameEl.textContent = site.name;
+  const dot = $('#brandDot');
+  if (site.logo) dot.innerHTML = `<img src="${site.logo}" alt="Logo">`;
+  else dot.textContent = '🎓';
+  const logoPrev = $('#siteLogoPreview');
+  if (logoPrev) {
+    if (site.logo) { logoPrev.src = site.logo; logoPrev.style.display = 'block'; }
+    else { logoPrev.src = ''; logoPrev.style.display = 'none'; }
+  }
+  if (site.wallpaper) {
+    document.body.style.setProperty('--wallpaper', `url("${site.wallpaper}")`);
+    document.body.classList.add('has-wallpaper');
+  } else {
+    document.body.style.removeProperty('--wallpaper');
+    document.body.classList.remove('has-wallpaper');
+  }
+  const wpPreview = $('#wallpaperPreview');
+  const wpWrap = $('#wallpaperPreviewWrap');
+  const wpEmpty = $('#wallpaperEmpty');
+  if (wpPreview && wpWrap) {
+    if (site.wallpaper) {
+      wpPreview.src = site.wallpaper;
+      wpWrap.style.display = 'block';
+      if (wpEmpty) wpEmpty.style.display = 'none';
+    } else {
+      wpPreview.src = '';
+      wpWrap.style.display = 'none';
+      if (wpEmpty) wpEmpty.style.display = 'block';
+    }
+  }
+  const nameInput = $('#siteNameInput');
+  if (nameInput) nameInput.value = site.name;
+}
+
+/* =====================================================================
+   MEMBERS
+   ===================================================================== */
+function seedMembers() {
+  if (!localStorage.getItem('kf_members')) {
+    localStorage.setItem('kf_members', JSON.stringify(DEFAULT_MEMBERS));
+  }
+}
+function getMembers() {
+  try {
+    const raw = localStorage.getItem('kf_members');
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+    return JSON.parse(raw);
+  } catch { return JSON.parse(JSON.stringify(DEFAULT_MEMBERS)); }
+}
+function saveMembers(m) { localStorage.setItem('kf_members', JSON.stringify(m)); }
+
+/* =====================================================================
+   CHANNELS
+   ===================================================================== */
+function getChannels() {
+  try {
+    const raw = localStorage.getItem('kf_channels');
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CHANNELS));
+    return JSON.parse(raw);
+  } catch { return JSON.parse(JSON.stringify(DEFAULT_CHANNELS)); }
+}
+function saveChannels(c) { localStorage.setItem('kf_channels', JSON.stringify(c)); }
+
+let currentChannelId = localStorage.getItem('kf_current_channel') || 'umum';
+
+/* =====================================================================
+   STORAGE FOTO
+   ===================================================================== */
+const DB_NAME = 'kelasFirateDB';
+const STORE = 'photos';
+const LS_KEY = 'kk_photos';
+let storageMode = 'unknown';
+let dbInstance = null;
+let dbOpening = null;
+
+function openDBWithTimeout(ms = 4000) {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('no idb'));
+    let done = false;
+    const timer = setTimeout(() => { if (!done) { done = true; reject(new Error('timeout')); } }, ms);
+    try {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+      };
+      req.onsuccess = (e) => { if (done) return; done = true; clearTimeout(timer); resolve(e.target.result); };
+      req.onerror = (e) => { if (done) return; done = true; clearTimeout(timer); reject(e.target.error || new Error('err')); };
+      req.onblocked = () => { if (done) return; done = true; clearTimeout(timer); reject(new Error('blocked')); };
+    } catch (err) { if (!done) { done = true; clearTimeout(timer); reject(err); } }
+  });
+}
+async function initStorage() {
+  if (storageMode === 'idb') return true;
+  if (storageMode === 'ls') return false;
+  try {
+    dbInstance = dbOpening || openDBWithTimeout();
+    dbOpening = dbInstance;
+    await dbInstance;
+    storageMode = 'idb';
+    return true;
+  } catch (e) { storageMode = 'ls'; dbInstance = null; dbOpening = null; return false; }
+}
+function idbAdd(r) { return new Promise((res, rej) => {
+  const tx = dbInstance.transaction(STORE, 'readwrite');
+  const req = tx.objectStore(STORE).add(r);
+  req.onsuccess = () => res(req.result);
+  req.onerror = () => rej(req.error);
+}); }
+function idbGetAll() { return new Promise((res, rej) => {
+  const tx = dbInstance.transaction(STORE, 'readonly');
+  const req = tx.objectStore(STORE).getAll();
+  req.onsuccess = () => res(req.result || []);
+  req.onerror = () => rej(req.error);
+}); }
+function idbDelete(id) { return new Promise((res, rej) => {
+  const tx = dbInstance.transaction(STORE, 'readwrite');
+  const req = tx.objectStore(STORE).delete(id);
+  req.onsuccess = () => res();
+  req.onerror = () => rej(req.error);
+}); }
+function lsRead() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch { return []; } }
+function lsWrite(a) { try { localStorage.setItem(LS_KEY, JSON.stringify(a)); return true; } catch { throw new Error('Penyimpanan penuh'); } }
+
+async function addPhoto(r) {
+  const useIdb = await initStorage();
+  if (useIdb && dbInstance) {
+    try { return await idbAdd(r); } catch (e) { storageMode = 'ls'; }
+  }
+  const arr = lsRead();
+  r.id = 'ls_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+  arr.push(r); lsWrite(arr); return r.id;
+}
+async function getAllPhotos() {
+  const useIdb = await initStorage();
+  if (useIdb && dbInstance) {
+    try { return (await idbGetAll()).sort((a, b) => b.ts - a.ts); } catch (e) { storageMode = 'ls'; }
+  }
+  return lsRead().sort((a, b) => b.ts - a.ts);
+}
+async function removePhoto(id) {
+  const useIdb = await initStorage();
+  if (useIdb && dbInstance && typeof id === 'number') {
+    try { await idbDelete(id); return; } catch (e) { storageMode = 'ls'; }
+  }
+  lsWrite(lsRead().filter((p) => String(p.id) !== String(id)));
+}
+
+/* =====================================================================
+   IMAGE COMPRESSION
+   ===================================================================== */
+function fileToDataURL(file, maxSize = 1000, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('File bukan gambar'));
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxSize || h > maxSize) {
+          const ratio = Math.min(maxSize / w, maxSize / h);
+          w = Math.round(w * ratio); h = Math.round(h * ratio);
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        try { resolve(c.toDataURL('image/jpeg', quality)); }
+        catch (err) { reject(new Error('Gagal memproses')); }
+      };
+      img.onerror = () => reject(new Error('Gambar tidak valid'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('Gagal baca file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/* =====================================================================
+   SEJARAH
+   ===================================================================== */
+function getHistory() { return localStorage.getItem('kk_history') || DEFAULT_HISTORY; }
+function renderHistory() { $('#historyText').textContent = getHistory(); }
+
+/* =====================================================================
+   POLLS
+   ===================================================================== */
+function getPolls() {
+  try { const raw = localStorage.getItem('kf_polls'); return raw ? JSON.parse(raw) : []; }
+  catch { return []; }
+}
+function savePolls(p) { localStorage.setItem('kf_polls', JSON.stringify(p)); }
+
+function renderPolls() {
+  const c = $('#pollsContainer');
+  if (!c) return;
+  const polls = getPolls();
+  if (!polls.length) {
+    c.innerHTML = '<p class="empty">Belum ada polling. ' +
+      (isAdminUser() ? 'Buat polling baru di panel admin.' : 'Tunggu admin membuat polling.') + '</p>';
+    return;
+  }
+  c.innerHTML = polls.map((p) => {
+    const votes = p.votes || {};
+    const total = Object.keys(votes).length;
+    const myVote = session ? votes[session.username] : undefined;
+    const showResults = p.closed || myVote !== undefined;
+
+    const opts = p.options.map((opt, i) => {
+      const count = Object.values(votes).filter((v) => v === i).length;
+      const pct = total > 0 ? Math.round(count / total * 100) : 0;
+      const mine = myVote === i;
+      if (showResults) {
+        return `<div class="poll-result">
+          <div class="poll-result-text">${escapeHtml(opt)}${mine ? ' <b style="color:var(--accent)">✓ pilihanmu</b>' : ''}</div>
+          <div class="poll-bar"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
+          <div class="poll-count">${count} suara (${pct}%)</div>
+        </div>`;
+      }
+      return `<label class="poll-choice">
+        <input type="radio" name="poll-${p.id}" value="${i}">
+        <span>${escapeHtml(opt)}</span>
+      </label>`;
+    }).join('');
+
+    const canVote = session && myVote === undefined && !p.closed;
+
+    return `<div class="poll">
+      <div class="poll-question">${escapeHtml(p.question)}</div>
+      <div class="poll-info">Dibuat oleh ${escapeHtml(p.createdBy)} · ${total} suara ${p.closed ? '· <b>DITUTUP</b>' : ''}</div>
+      <div class="poll-choices">${opts}</div>
+      <div class="poll-actions">
+        ${canVote ? `<button class="btn" data-vote="${p.id}">Kirim Suara</button>` : ''}
+        ${isAdminUser() && !p.closed ? `<button class="btn ghost" data-close-poll="${p.id}">Tutup Polling</button>` : ''}
+        ${isAdminUser() ? `<button class="btn ghost" data-del-poll="${p.id}" style="color:#ff8b8b;border-color:rgba(239,68,68,.35)">Hapus</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   CHAT
+   ===================================================================== */
+function getMessages(channelId) {
+  try {
+    const raw = localStorage.getItem('kf_chat_' + channelId);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function saveMessages(channelId, msgs) {
+  if (msgs.length > 500) msgs = msgs.slice(-500);
+  localStorage.setItem('kf_chat_' + channelId, JSON.stringify(msgs));
+}
+
+function renderChannels() {
+  const list = $('#channelList');
+  if (!list) return;
+  const channels = getChannels();
+  if (!channels.find(c => c.id === currentChannelId)) {
+    currentChannelId = channels[0] ? channels[0].id : 'umum';
+  }
+  list.innerHTML = channels.map((c) => `
+    <div class="channel-item ${c.id === currentChannelId ? 'active' : ''}" data-channel="${c.id}" title="${escapeHtml(c.desc || '')}">
+      <span class="ch-name"># ${escapeHtml(c.name)}</span>
+      ${isAdminUser() && channels.length > 1 ? `<button class="del-ch" data-del-ch="${c.id}">✕</button>` : ''}
+    </div>
+  `).join('');
+  const cur = channels.find(c => c.id === currentChannelId);
+  $('#currentChannelName').textContent = '# ' + (cur ? cur.name : 'umum');
+}
+
+function renderChat() {
+  const box = $('#chatMessages');
+  if (!box) return;
+  const msgs = getMessages(currentChannelId);
+  if (!msgs.length) {
+    box.innerHTML = '<p class="empty" style="text-align:center;padding:30px 0">Belum ada pesan di saluran ini.<br>Mulai obrolan santai! 💬</p>';
+    return;
+  }
+  box.innerHTML = msgs.map((m) => {
+    const isMine = session && m.username === session.username;
+    const color = getAvatarColor(m.username);
+    const initials = getInitials(m.name);
+    return `<div class="chat-msg" style="${isMine ? 'opacity:.95' : ''}">
+      <div class="chat-avatar" style="background:${color}">${escapeHtml(initials)}</div>
+      <div class="chat-body">
+        <div class="chat-head">
+          <b>${escapeHtml(m.name)}${isMine ? ' (kamu)' : ''}</b>
+          ${m.role === 'admin' ? '<span class="badge">Admin</span>' : '<span class="badge member">Siswa</span>'}
+          <span class="chat-time">${formatTime(m.ts)}</span>
+        </div>
+        <div class="chat-text">${escapeHtml(m.text)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderMembersOnline() {
+  const list = $('#membersList');
+  if (!list) return;
+  const admin = getAdmin();
+  const members = getMembers();
+  const all = [
+    { name: admin.username + ' (Admin)', username: admin.username, role: 'admin' },
+    ...members.map(m => ({ name: m.name, username: m.username, role: 'member' }))
+  ];
+  list.innerHTML = all.map((m) => {
+    const isSelf = session && m.username === session.username;
+    const isAdmin = m.role === 'admin';
+    return `<div class="member-item">
+      <span class="member-dot" style="${isAdmin ? 'background:#fbbf24;box-shadow:0 0 6px #fbbf24' : ''}"></span>
+      <span class="member-name ${isSelf ? 'self' : ''}">${escapeHtml(m.name)}${isSelf ? ' (kamu)' : ''}</span>
+    </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   VOICE / VIDEO CALL
+   ===================================================================== */
+const callState = { active: false, localStream: null, channel: null, peers: {}, micMuted: false, camOff: false };
+
+function avatarBlock(name, username, subtext) {
+  const color = getAvatarColor(username);
+  return `<div class="call-video-empty">
+    <div class="big-avatar" style="background:${color}">${escapeHtml(getInitials(name))}</div>
+    <div style="font-weight:600;color:var(--text)">${escapeHtml(name)}</div>
+    <div>${escapeHtml(subtext || '')}</div>
+  </div>`;
+}
+
+function renderCallVideos() {
+  const c = $('#callVideos');
+  if (!c) return;
+  let html = '';
+  if (callState.localStream) {
+    if (callState.camOff) {
+      html += `<div class="call-video-wrap">
+        ${avatarBlock(session.name, session.username, 'Kamera mati')}
+        <video id="localVideo" autoplay muted playsinline style="display:none"></video>
+        <div class="call-video-label">${escapeHtml(session.name)} (kamu)</div>
+      </div>`;
+    } else {
+      html += `<div class="call-video-wrap">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div class="call-video-label">${escapeHtml(session.name)} (kamu)</div>
+      </div>`;
+    }
+  }
+  Object.entries(callState.peers).forEach(([uname, peer]) => {
+    if (peer.stream) {
+      html += `<div class="call-video-wrap">
+        <video id="remoteVideo-${uname}" autoplay playsinline></video>
+        <div class="call-video-label">${escapeHtml(peer.name || uname)}</div>
+      </div>`;
+    } else {
+      html += `<div class="call-video-wrap">
+        ${avatarBlock(peer.name || uname, uname, 'Menghubungkan...')}
+        <div class="call-video-label">${escapeHtml(peer.name || uname)}</div>
+      </div>`;
+    }
+  });
+  if (!callState.localStream && Object.keys(callState.peers).length === 0) {
+    html = '<p class="empty" style="text-align:center;color:var(--muted)">Memulai kamera...</p>';
+  }
+  c.innerHTML = html;
+  if (callState.localStream) {
+    const lv = document.getElementById('localVideo');
+    if (lv) lv.srcObject = callState.localStream;
+  }
+  Object.entries(callState.peers).forEach(([uname, peer]) => {
+    if (peer.stream) {
+      const rv = document.getElementById('remoteVideo-' + uname);
+      if (rv) rv.srcObject = peer.stream;
+    }
+  });
+}
+
+async function startCall() {
+  if (!isLoggedIn()) { toast('Login dulu untuk memanggil', true); return; }
+  if (callState.active) { openCallOverlay(); return; }
+  openCallOverlay();
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Browser tidak mendukung kamera/mic');
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: true
+    });
+    callState.localStream = stream;
+    callState.active = true;
+    callState.peers = {};
+    callState.micMuted = false; callState.camOff = false;
+    if ('BroadcastChannel' in window) {
+      callState.channel = new BroadcastChannel('kf_voice_call');
+      callState.channel.onmessage = (e) => handleSignal(e.data);
+      callState.channel.postMessage({ type: 'join', from: session.username, name: session.name });
+    } else {
+      toast('BroadcastChannel tidak didukung. Panggilan lokal saja.', true);
+    }
+    renderCallVideos();
+    updateCallButtons();
+    toast('Bergabung ke panggilan 🎤');
+  } catch (err) {
+    console.error(err);
+    let msg = err.message || 'Gagal akses kamera/mic';
+    if (err.name === 'NotAllowedError') msg = 'Akses kamera/mic ditolak. Izinkan di browser.';
+    if (err.name === 'NotFoundError') msg = 'Tidak ada kamera/mic terdeteksi.';
+    toast(msg, true);
+    closeCall();
+  }
+}
+
+function handleSignal(msg) {
+  if (!msg || msg.from === session.username) return;
+  if (!callState.active) return;
+  if (msg.type === 'join') createOfferTo(msg.from, msg.name);
+  else if (msg.type === 'offer' && msg.to === session.username) handleOffer(msg);
+  else if (msg.type === 'answer' && msg.to === session.username) handleAnswer(msg);
+  else if (msg.type === 'ice' && msg.to === session.username) handleIce(msg);
+  else if (msg.type === 'leave') cleanupPeer(msg.from);
+}
+
+function createPeerConnection(peerUser) {
+  const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+  if (callState.localStream) callState.localStream.getTracks().forEach((t) => pc.addTrack(t, callState.localStream));
+  pc.onicecandidate = (e) => {
+    if (e.candidate && callState.channel) {
+      callState.channel.postMessage({ type: 'ice', from: session.username, to: peerUser, candidate: e.candidate });
+    }
+  };
+  pc.ontrack = (e) => {
+    const p = callState.peers[peerUser];
+    if (p) { p.stream = e.streams[0]; renderCallVideos(); }
+  };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === 'failed' || pc.connectionState === 'closed') cleanupPeer(peerUser);
+  };
+  return pc;
+}
+async function createOfferTo(peerUser, peerName) {
+  if (callState.peers[peerUser]) return;
+  const pc = createPeerConnection(peerUser);
+  callState.peers[peerUser] = { pc, name: peerName || peerUser, stream: null };
+  try {
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    callState.channel.postMessage({ type: 'offer', from: session.username, name: session.name, to: peerUser, sdp: pc.localDescription });
+    renderCallVideos();
+  } catch (e) { console.error(e); }
+}
+async function handleOffer(msg) {
+  if (callState.peers[msg.from]) return;
+  const pc = createPeerConnection(msg.from);
+  callState.peers[msg.from] = { pc, name: msg.name || msg.from, stream: null };
+  try {
+    await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    callState.channel.postMessage({ type: 'answer', from: session.username, name: session.name, to: msg.from, sdp: pc.localDescription });
+    renderCallVideos();
+  } catch (e) { console.error(e); }
+}
+async function handleAnswer(msg) {
+  const p = callState.peers[msg.from];
+  if (!p) return;
+  try { await p.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp)); } catch (e) { console.error(e); }
+}
+async function handleIce(msg) {
+  const p = callState.peers[msg.from];
+  if (!p) return;
+  try { await p.pc.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch (e) { console.warn('ICE', e); }
+}
+function cleanupPeer(peerUser) {
+  const p = callState.peers[peerUser];
+  if (p) { try { p.pc.close(); } catch (e) {} delete callState.peers[peerUser]; renderCallVideos(); }
+}
+function openCallOverlay() {
+  $('#callOverlay').classList.remove('hidden');
+  $('#startCallBtn').classList.add('active');
+  $('#joinVoiceBtn').classList.add('active');
+  $('#joinVoiceBtn').textContent = '🔊 Dalam Panggilan';
+  renderCallVideos();
+  updateCallButtons();
+}
+function closeCall() {
+  if (callState.channel) {
+    try { callState.channel.postMessage({ type: 'leave', from: session ? session.username : '' }); callState.channel.close(); } catch (e) {}
+    callState.channel = null;
+  }
+  if (callState.localStream) { callState.localStream.getTracks().forEach(t => t.stop()); callState.localStream = null; }
+  Object.values(callState.peers).forEach(p => { try { p.pc.close(); } catch (e) {} });
+  callState.peers = {};
+  callState.active = false;
+  $('#callOverlay').classList.add('hidden');
+  $('#startCallBtn').classList.remove('active');
+  $('#joinVoiceBtn').classList.remove('active');
+  $('#joinVoiceBtn').textContent = '🎤 Bergabung Panggilan';
+}
+function updateCallButtons() {
+  const micBtn = $('#toggleMicBtn'); const camBtn = $('#toggleCamBtn');
+  if (micBtn) micBtn.classList.toggle('muted', callState.micMuted);
+  if (camBtn) camBtn.classList.toggle('muted', callState.camOff);
+}
+
+/* =====================================================================
+   LIGHTBOX ZOOM SYSTEM
+   ===================================================================== */
+const lb = {
+  scale: 1, min: 0.5, max: 6, tx: 0, ty: 0,
+  isDragging: false, didDrag: false,
+  startX: 0, startY: 0, startTx: 0, startTy: 0,
+  pinchStartDist: 0, pinchStartScale: 1,
+  pinchMidX: 0, pinchMidY: 0, pinchStartTx: 0, pinchStartTy: 0,
+  isPinching: false
+};
+
+function lbApply() {
+  const img = $('#lightboxImg');
+  if (!img) return;
+  img.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.scale})`;
+  const lbl = $('#zoomLabel');
+  if (lbl) lbl.textContent = Math.round(lb.scale * 100) + '%';
+}
+function lbReset() { lb.scale = 1; lb.tx = 0; lb.ty = 0; lb.didDrag = false; lbApply(); }
+
+function lbZoom(delta, clientX, clientY) {
+  const oldScale = lb.scale;
+  let newScale = Math.max(lb.min, Math.min(lb.max, oldScale * delta));
+  if (Math.abs(newScale - oldScale) < 0.0001) return;
+  lb.scale = newScale;
+  if (clientX !== undefined && clientY !== undefined) {
+    const vp = $('#lightboxViewport');
+    const rect = vp.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = clientX - cx, dy = clientY - cy;
+    const ratio = newScale / oldScale;
+    lb.tx = lb.tx * ratio + dx * (1 - ratio);
+    lb.ty = lb.ty * ratio + dy * (1 - ratio);
+  }
+  lbApply();
+}
+function lbOpen(src) {
+  $('#lightboxImg').src = src;
+  lbReset();
+  $('#lightbox').classList.remove('hidden');
+}
+function lbClose() {
+  $('#lightbox').classList.add('hidden');
+  $('#lightboxImg').src = '';
+  lbReset();
+}
+
+(function initLightbox() {
+  const viewport = $('#lightboxViewport');
+  const lightbox = $('#lightbox');
+
+  viewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    lbZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX, e.clientY);
+  }, { passive: false });
+
+  viewport.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    lb.isDragging = true; lb.didDrag = false;
+    lb.startX = e.clientX; lb.startY = e.clientY;
+    lb.startTx = lb.tx; lb.startTy = lb.ty;
+    viewport.classList.add('dragging');
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!lb.isDragging) return;
+    const dx = e.clientX - lb.startX, dy = e.clientY - lb.startY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) lb.didDrag = true;
+    lb.tx = lb.startTx + dx; lb.ty = lb.startTy + dy;
+    lbApply();
+  });
+  document.addEventListener('mouseup', () => {
+    if (lb.isDragging) { lb.isDragging = false; viewport.classList.remove('dragging'); }
+  });
+
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      lb.isPinching = true;
+      const t0 = e.touches[0], t1 = e.touches[1];
+      lb.pinchStartDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+      lb.pinchStartScale = lb.scale;
+      lb.pinchMidX = (t0.clientX + t1.clientX) / 2;
+      lb.pinchMidY = (t0.clientY + t1.clientY) / 2;
+      lb.pinchStartTx = lb.tx; lb.pinchStartTy = lb.ty;
+      lb.didDrag = false;
+    } else if (e.touches.length === 1) {
+      lb.isDragging = true; lb.didDrag = false;
+      lb.startX = e.touches[0].clientX; lb.startY = e.touches[0].clientY;
+      lb.startTx = lb.tx; lb.startTy = lb.ty;
+    }
+  }, { passive: true });
+
+  viewport.addEventListener('touchmove', (e) => {
+    if (lb.isPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const t0 = e.touches[0], t1 = e.touches[1];
+      const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+      let newScale = Math.max(lb.min, Math.min(lb.max, lb.pinchStartScale * (dist / lb.pinchStartDist)));
+      lb.scale = newScale;
+      const rect = viewport.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = lb.pinchMidX - cx, dy = lb.pinchMidY - cy;
+      const ratio = newScale / lb.pinchStartScale;
+      lb.tx = lb.pinchStartTx * ratio + dx * (1 - ratio);
+      lb.ty = lb.pinchStartTy * ratio + dy * (1 - ratio);
+      lb.didDrag = true;
+      lbApply();
+    } else if (lb.isDragging && e.touches.length === 1) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - lb.startX, dy = e.touches[0].clientY - lb.startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) lb.didDrag = true;
+      lb.tx = lb.startTx + dx; lb.ty = lb.startTy + dy;
+      lbApply();
+    }
+  }, { passive: false });
+
+  viewport.addEventListener('touchend', (e) => {
+    if (e.touches.length < 2) lb.isPinching = false;
+    if (e.touches.length === 0) lb.isDragging = false;
+  });
+
+  viewport.addEventListener('dblclick', (e) => {
+    if (e.target.id !== 'lightboxImg') return;
+    if (lb.scale > 1.5) lbReset(); else lbZoom(2, e.clientX, e.clientY);
+  });
+
+  $('#zoomIn').addEventListener('click', (e) => { e.stopPropagation(); lbZoom(1.3); });
+  $('#zoomOut').addEventListener('click', (e) => { e.stopPropagation(); lbZoom(1 / 1.3); });
+  $('#zoomReset').addEventListener('click', (e) => { e.stopPropagation(); lbReset(); });
+  $('#lightboxClose').addEventListener('click', (e) => { e.stopPropagation(); lbClose(); });
+
+  lightbox.addEventListener('click', (e) => {
+    if (lb.didDrag) { lb.didDrag = false; return; }
+    if (e.target.id === 'lightboxImg') return;
+    if (e.target.closest('#zoomControls')) return;
+    if (e.target.id === 'lightboxClose') return;
+    if (e.target.id === 'lightboxHint') return;
+    lbClose();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); lbZoom(1.2); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); lbZoom(1 / 1.2); }
+    else if (e.key === '0') { e.preventDefault(); lbReset(); }
+  });
+})();
+
+/* =====================================================================
+   AUTH UI
+   ===================================================================== */
+function updateAuthUI() {
+  const authArea = $('#authArea');
+  const loggedIn = isLoggedIn();
+  const admin = isAdminUser();
+
+  if (loggedIn) {
+    const roleBadge = admin
+      ? '<span class="badge">Admin</span>'
+      : '<span class="badge member">Siswa</span>';
+    authArea.innerHTML = `
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end">
+        ${roleBadge}
+        <span style="font-size:12px; color:var(--muted)">👤 ${escapeHtml(session.name)}</span>
+        <button class="btn ghost" id="logoutBtn">Logout</button>
+      </div>`;
+    $('#logoutBtn').addEventListener('click', () => {
+      if (callState.active) closeCall();
+      session = null; saveSession(null);
+      updateAuthUI(); renderGallery(); renderPolls();
+      toast('Berhasil logout');
+    });
+  } else {
+    authArea.innerHTML = `<button class="btn" id="loginBtn">🔐 Login</button>`;
+    $('#loginBtn').addEventListener('click', openLogin);
+  }
+
+  $('#adminPanel').classList.toggle('hidden', !admin);
+
+  if (loggedIn) {
+    $('#pollsLoginPrompt').classList.add('hidden');
+    $('#pollsContent').classList.remove('hidden');
+    $('#chatLoginPrompt').classList.add('hidden');
+    $('#chatContent').classList.remove('hidden');
+  } else {
+    $('#pollsLoginPrompt').classList.remove('hidden');
+    $('#pollsContent').classList.add('hidden');
+    $('#chatLoginPrompt').classList.remove('hidden');
+    $('#chatContent').classList.add('hidden');
+  }
+
+  const editBtn = $('#editHistoryBtn');
+  if (admin) {
+    if (!editBtn) {
+      const b = document.createElement('button');
+      b.id = 'editHistoryBtn';
+      b.className = 'btn ghost';
+      b.textContent = '✏️ Edit Sejarah';
+      b.style.marginTop = '16px';
+      b.addEventListener('click', startEditHistory);
+      $('#historyText').after(b);
+    }
+  } else if (editBtn) {
+    editBtn.remove();
+    $('#historyEditWrap').classList.add('hidden');
+    $('#historyText').classList.remove('hidden');
+  }
+
+  if (admin) { applySite(); renderMemberList(); }
+
+  renderChannels();
+  renderChat();
+  renderMembersOnline();
+  renderPolls();
+}
+
+/* =====================================================================
+   LOGIN — modal bersih tanpa hint kredensial
+   ===================================================================== */
+function openLogin() {
+  $('#loginErr').textContent = '';
+  $('#loginModal').classList.remove('hidden');
+  setTimeout(() => $('#loginUser').focus(), 50);
+}
+function closeLogin() {
+  $('#loginModal').classList.add('hidden');
+  $('#loginErr').textContent = '';
+  $('#loginUser').value = '';
+  $('#loginPass').value = '';
+}
+
+/* Tab switching — hanya visual, tidak menampilkan hint apa pun */
+document.querySelectorAll('[data-login-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-login-tab]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('#loginErr').textContent = '';
+  });
+});
+
+$('#loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const u = $('#loginUser').value.trim().toLowerCase();
+  const p = $('#loginPass').value;
+  const s = tryLogin(u, p);
+  if (s) {
+    session = s; saveSession(s);
+    $('#loginUser').value = ''; $('#loginPass').value = '';
+    closeLogin();
+    updateAuthUI();
+    renderGallery();
+    toast('Selamat datang, ' + s.name + '! 👋');
+    setTimeout(checkPollsNotification, 600);
+  } else {
+    $('#loginErr').textContent = 'Username atau password salah!';
+  }
+});
+$('#closeLogin').addEventListener('click', (e) => { e.preventDefault(); closeLogin(); });
+$('#loginModal').addEventListener('click', (e) => { if (e.target.id === 'loginModal') closeLogin(); });
+document.addEventListener('click', (e) => { if (e.target.matches('[data-open-login]')) openLogin(); });
+
+function checkPollsNotification() {
+  if (!isLoggedIn()) return;
+  const polls = getPolls().filter(p => !p.closed && p.votes[session.username] === undefined);
+  if (polls.length > 0) toast(`📊 Ada ${polls.length} polling menunggu suaramu! Cek di bagian Polling.`);
+}
+
+/* =====================================================================
+   SITE CONFIG FORM
+   ===================================================================== */
+$('#siteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isAdminUser()) return;
+  const name = $('#siteNameInput').value.trim();
+  if (!name) { toast('Nama website tidak boleh kosong', true); return; }
+  const site = getSite(); site.name = name;
+  try { saveSite(site); } catch (err) { toast(err.message, true); return; }
+  applySite();
+  toast('Nama website diperbarui ✅');
+});
+
+$('#siteLogoInput').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file || !isAdminUser()) return;
+  if (!file.type.startsWith('image/')) { toast('File harus berupa gambar!', true); e.target.value = ''; return; }
+  try {
+    const data = await fileToDataURL(file, 300, 0.85);
+    const site = getSite();
+    site.logo = data;
+    try { saveSite(site); } catch (err) { toast(err.message, true); return; }
+    applySite();
+    e.target.value = '';
+    toast('Logo website diperbarui ✅');
+  } catch (err) { toast('Gagal memuat logo: ' + err.message, true); }
+});
+
+$('#resetLogoBtn').addEventListener('click', () => {
+  if (!isAdminUser()) return;
+  if (!confirm('Hapus logo website?')) return;
+  const site = getSite(); site.logo = null;
+  try { saveSite(site); } catch (err) { toast(err.message, true); return; }
+  applySite();
+  toast('Logo dihapus');
+});
+
+/* =====================================================================
+   WALLPAPER UPLOAD & RESET
+   ===================================================================== */
+$('#wallpaperInput').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!isAdminUser()) { toast('Hanya admin yang bisa mengubah wallpaper', true); e.target.value = ''; return; }
+  if (!file.type.startsWith('image/')) {
+    toast('File harus berupa gambar!', true);
+    e.target.value = '';
+    return;
+  }
+  const wpPreview = $('#wallpaperPreview');
+  const wpWrap = $('#wallpaperPreviewWrap');
+  const wpEmpty = $('#wallpaperEmpty');
+  if (wpPreview && wpWrap) {
+    wpPreview.src = '';
+    wpWrap.style.display = 'block';
+    if (wpEmpty) wpEmpty.style.display = 'none';
+  }
+  toast('Memproses wallpaper...');
+
+  try {
+    const data = await fileToDataURL(file, 1600, 0.72);
+    const site = getSite();
+    site.wallpaper = data;
+    try { saveSite(site); }
+    catch (err) {
+      toast('Wallpaper terlalu besar. Coba gambar dengan ukuran lebih kecil.', true);
+      applySite();
+      return;
+    }
+    applySite();
+    e.target.value = '';
+    toast('Wallpaper berhasil dipasang ✅');
+  } catch (err) {
+    console.error(err);
+    toast('Gagal memuat wallpaper: ' + (err.message || 'kesalahan'), true);
+    applySite();
+  }
+});
+
+$('#resetWallpaperBtn').addEventListener('click', () => {
+  if (!isAdminUser()) return;
+  if (!confirm('Hapus wallpaper website dan kembali ke latar default?')) return;
+  const site = getSite();
+  site.wallpaper = null;
+  try { saveSite(site); } catch (err) { toast(err.message, true); return; }
+  applySite();
+  toast('Wallpaper dihapus, kembali ke latar default');
+});
+
+/* =====================================================================
+   MEMBER LIST (admin)
+   ===================================================================== */
+function renderMemberList() {
+  const el = $('#memberList');
+  if (!el) return;
+  const members = getMembers();
+  const L = members.filter((m) => m.gender === 'L').length;
+  const P = members.filter((m) => m.gender === 'P').length;
+  el.innerHTML = `
+    <div style="padding:8px 6px; font-size:12px; color:var(--muted)">
+      Total: <b style="color:var(--text)">${members.length}</b> ·
+      L: <b style="color:var(--text)">${L}</b> ·
+      P: <b style="color:var(--text)">${P}</b>
+    </div>
+    <table class="member-table">
+      <thead><tr><th>Nama</th><th>Username</th><th>Gender</th><th>Password</th><th>Aksi</th></tr></thead>
+      <tbody>
+        ${members.map((m, i) => `
+          <tr>
+            <td>${escapeHtml(m.name)}</td>
+            <td><code>${escapeHtml(m.username)}</code></td>
+            <td>${m.gender === 'L' ? '👦 L' : '👧 P'}</td>
+            <td><code>${escapeHtml(m.password)}</code></td>
+            <td>
+              <div class="member-actions">
+                <button class="btn ghost" data-edit-member="${i}" style="padding:4px 10px;font-size:12px">Edit</button>
+                <button class="btn ghost" data-reset-member="${i}" style="padding:4px 10px;font-size:12px">Reset</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>`;
+}
+
+function openEditMember(idx) {
+  const members = getMembers();
+  const m = members[idx];
+  if (!m) return;
+  $('#editMemberIdx').value = idx;
+  $('#editMemberName').value = m.name;
+  $('#editMemberUsername').value = m.username;
+  $('#editMemberPassword').value = m.password;
+  $('#editMemberErr').textContent = '';
+  $('#editMemberModal').classList.remove('hidden');
+  setTimeout(() => $('#editMemberName').focus(), 50);
+}
+function closeEditMember() {
+  $('#editMemberModal').classList.add('hidden');
+  $('#editMemberErr').textContent = '';
+}
+
+$('#cancelEditMember').addEventListener('click', closeEditMember);
+$('#editMemberModal').addEventListener('click', (e) => { if (e.target.id === 'editMemberModal') closeEditMember(); });
+
+$('#editMemberForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isAdminUser()) return;
+  const idx = Number($('#editMemberIdx').value);
+  const newName = $('#editMemberName').value.trim();
+  const newUsername = $('#editMemberUsername').value.trim().toLowerCase();
+  const newPassword = $('#editMemberPassword').value;
+
+  if (!newName || newName.length < 2) { $('#editMemberErr').textContent = 'Nama minimal 2 karakter'; return; }
+  if (!newUsername || newUsername.length < 3) { $('#editMemberErr').textContent = 'Username minimal 3 karakter'; return; }
+  if (!/^[a-z0-9_.]+$/.test(newUsername)) {
+    $('#editMemberErr').textContent = 'Username hanya huruf kecil, angka, titik, underscore'; return;
+  }
+  if (!newPassword || newPassword.length < 4) { $('#editMemberErr').textContent = 'Password minimal 4 karakter'; return; }
+
+  const members = getMembers();
+  const oldMember = members[idx];
+  if (!oldMember) { $('#editMemberErr').textContent = 'Siswa tidak ditemukan'; return; }
+
+  const admin = getAdmin();
+  if (newUsername === admin.username) { $('#editMemberErr').textContent = 'Username sudah dipakai admin'; return; }
+  const collision = members.findIndex((m, i) => i !== idx && m.username === newUsername);
+  if (collision !== -1) {
+    $('#editMemberErr').textContent = 'Username sudah dipakai siswa lain (' + members[collision].name + ')';
+    return;
+  }
+
+  const oldUsername = oldMember.username;
+  members[idx].name = newName;
+  members[idx].username = newUsername;
+  members[idx].password = newPassword;
+  saveMembers(members);
+
+  if (oldUsername !== newUsername) {
+    const polls = getPolls();
+    let changed = false;
+    polls.forEach(p => {
+      if (p.votes && p.votes[oldUsername] !== undefined) {
+        p.votes[newUsername] = p.votes[oldUsername];
+        delete p.votes[oldUsername];
+        changed = true;
+      }
+    });
+    if (changed) savePolls(polls);
+  }
+  if (session && session.role === 'member' && session.username === oldUsername) {
+    session.name = newName; session.username = newUsername;
+    saveSession(session);
+  }
+
+  closeEditMember();
+  renderMemberList();
+  renderMembersOnline();
+  renderPolls();
+  toast('Data siswa diperbarui ✅');
+});
+
+document.addEventListener('click', (e) => {
+  const editIdx = e.target.getAttribute && e.target.getAttribute('data-edit-member');
+  if (editIdx !== null && editIdx !== undefined) {
+    if (!isAdminUser()) return;
+    openEditMember(Number(editIdx));
+    return;
+  }
+  const resetIdx = e.target.getAttribute && e.target.getAttribute('data-reset-member');
+  if (resetIdx !== null && resetIdx !== undefined) {
+    if (!isAdminUser()) return;
+    const i = Number(resetIdx);
+    const members = getMembers();
+    if (!members[i]) return;
+    if (!confirm(`Reset password ${members[i].name} ke default?`)) return;
+    members[i].password = DEFAULT_MEMBERS[i].password;
+    saveMembers(members);
+    renderMemberList();
+    toast(`Password ${members[i].name} direset ke ${DEFAULT_MEMBERS[i].password}`);
+  }
+});
+
+/* =====================================================================
+   UPLOAD FOTO
+   ===================================================================== */
+$('#photoInput').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) { $('#previewWrap').classList.add('hidden'); $('#previewImg').src = ''; return; }
+  if (!file.type.startsWith('image/')) {
+    toast('File harus berupa gambar!', true); e.target.value = '';
+    $('#previewWrap').classList.add('hidden'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    $('#previewImg').src = ev.target.result;
+    $('#previewName').textContent = file.name;
+    $('#previewSize').textContent = formatBytes(file.size);
+    $('#previewWrap').classList.remove('hidden');
+  };
+  reader.onerror = () => toast('Gagal membaca file', true);
+  reader.readAsDataURL(file);
+});
+
+$('#uploadForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!isAdminUser()) { toast('Hanya admin yang bisa menambah foto', true); return; }
+  const input = $('#photoInput');
+  const file = input.files && input.files[0];
+  if (!file) { toast('Pilih foto dulu!', true); return; }
+
+  const caption = $('#captionInput').value.trim() || 'Kenangan Kelas';
+  const date = $('#dateInput').value;
+  const btn = $('#uploadBtn');
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Memproses...';
+
+  try {
+    const data = await fileToDataURL(file, 1400, 0.82);
+    btn.textContent = 'Menyimpan...';
+    await addPhoto({ data, caption, date, ts: Date.now() });
+    input.value = ''; $('#captionInput').value = '';
+    $('#previewWrap').classList.add('hidden'); $('#previewImg').src = '';
+    await renderGallery();
+    toast('Foto berhasil ditambahkan! 🎉');
+  } catch (err) {
+    console.error(err);
+    toast('Gagal menambah foto: ' + (err.message || 'kesalahan'), true);
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+});
+
+/* =====================================================================
+   GALLERY
+   ===================================================================== */
+async function renderGallery() {
+  const grid = $('#gallery');
+  let photos = [];
+  try { photos = await getAllPhotos(); }
+  catch (e) { grid.innerHTML = '<p class="empty">Gagal memuat foto.</p>'; return; }
+
+  if (!photos.length) {
+    grid.innerHTML = '<p class="empty">Belum ada foto kenangan. ' +
+      (isAdminUser() ? 'Tambahkan lewat panel admin di atas 👆' : 'Login sebagai admin untuk menambah foto.') + '</p>';
+    return;
+  }
+  grid.innerHTML = photos.map((p) => `
+    <figure class="photo">
+      <img src="${p.data}" alt="${escapeHtml(p.caption || 'Kenangan')}" data-id="${p.id}" loading="lazy">
+      <figcaption>
+        <div class="cap">${escapeHtml(p.caption || 'Kenangan Kelas')}</div>
+        <div class="meta">${formatDate(p.date)}</div>
+        ${isAdminUser() ? `<button class="del" data-del="${p.id}">Hapus</button>` : ''}
+      </figcaption>
+    </figure>
+  `).join('');
+}
+
+$('#gallery').addEventListener('click', async (e) => {
+  const delId = e.target.getAttribute('data-del');
+  if (delId) {
+    if (!isAdminUser()) return;
+    if (!confirm('Yakin ingin menghapus foto ini?')) return;
+    const id = /^\d+$/.test(delId) ? Number(delId) : delId;
+    try { await removePhoto(id); await renderGallery(); toast('Foto dihapus'); }
+    catch (err) { toast('Gagal hapus: ' + err.message, true); }
+    return;
+  }
+  const img = e.target.closest('img[data-id]');
+  if (img) lbOpen(img.src);
+});
+
+/* =====================================================================
+   EDIT SEJARAH
+   ===================================================================== */
+function startEditHistory() {
+  if (!isAdminUser()) return;
+  $('#historyEdit').value = getHistory();
+  $('#historyText').classList.add('hidden');
+  $('#historyEditWrap').classList.remove('hidden');
+  $('#historyEdit').focus();
+}
+$('#saveHistory').addEventListener('click', () => {
+  if (!isAdminUser()) return;
+  const val = $('#historyEdit').value.trim();
+  if (!val) { toast('Sejarah tidak boleh kosong', true); return; }
+  localStorage.setItem('kk_history', val);
+  renderHistory();
+  $('#historyEditWrap').classList.add('hidden');
+  $('#historyText').classList.remove('hidden');
+  toast('Sejarah kelas diperbarui');
+});
+$('#cancelHistory').addEventListener('click', () => {
+  $('#historyEditWrap').classList.add('hidden');
+  $('#historyText').classList.remove('hidden');
+});
+
+/* =====================================================================
+   GANTI PASSWORD ADMIN
+   ===================================================================== */
+$('#passForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isAdminUser()) return;
+  const oldP = $('#oldPass').value;
+  const newP = $('#newPass').value;
+  const admin = getAdmin();
+  if (oldP !== admin.password) { toast('Password lama salah!', true); return; }
+  if (newP.length < 4) { toast('Password baru minimal 4 karakter', true); return; }
+  setAdmin(admin.username, newP);
+  $('#oldPass').value = ''; $('#newPass').value = '';
+  toast('Password admin berhasil diganti ✅');
+});
+
+/* =====================================================================
+   POLLING — actions
+   ===================================================================== */
+$('#pollForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isAdminUser()) return;
+  const q = $('#pollQuestion').value.trim();
+  const opts = [
+    $('#pollOpt1').value.trim(), $('#pollOpt2').value.trim(),
+    $('#pollOpt3').value.trim(), $('#pollOpt4').value.trim()
+  ].filter(Boolean);
+  if (!q) { toast('Isi pertanyaan polling', true); return; }
+  if (opts.length < 2) { toast('Minimal 2 opsi', true); return; }
+
+  const polls = getPolls();
+  polls.unshift({ id: Date.now(), question: q, options: opts, votes: {}, createdBy: session.name, ts: Date.now(), closed: false });
+  savePolls(polls);
+  $('#pollForm').reset();
+  renderPolls();
+  toast('Polling dibuat! Siswa bisa melihat dan memilih.');
+});
+
+document.addEventListener('click', (e) => {
+  const voteId = e.target.getAttribute && e.target.getAttribute('data-vote');
+  if (voteId) {
+    if (!isLoggedIn()) { toast('Login dulu', true); return; }
+    const checked = document.querySelector(`input[name="poll-${voteId}"]:checked`);
+    if (!checked) { toast('Pilih salah satu opsi', true); return; }
+    const polls = getPolls();
+    const poll = polls.find((p) => String(p.id) === voteId);
+    if (!poll) return;
+    if (poll.closed) { toast('Polling sudah ditutup', true); return; }
+    if (poll.votes[session.username] !== undefined) { toast('Kamu sudah vote', true); return; }
+    poll.votes[session.username] = Number(checked.value);
+    savePolls(polls);
+    renderPolls();
+    toast('Suara terkirim! Terima kasih 🗳️');
+    return;
+  }
+  const closeId = e.target.getAttribute && e.target.getAttribute('data-close-poll');
+  if (closeId) {
+    if (!isAdminUser()) return;
+    const polls = getPolls();
+    const poll = polls.find((p) => String(p.id) === closeId);
+    if (!poll) return;
+    poll.closed = true;
+    savePolls(polls);
+    renderPolls();
+    toast('Polling ditutup');
+    return;
+  }
+  const delPollId = e.target.getAttribute && e.target.getAttribute('data-del-poll');
+  if (delPollId) {
+    if (!isAdminUser()) return;
+    if (!confirm('Hapus polling ini?')) return;
+    savePolls(getPolls().filter((p) => String(p.id) !== delPollId));
+    renderPolls();
+    toast('Polling dihapus');
+  }
+});
+
+/* =====================================================================
+   CHAT — actions
+   ===================================================================== */
+$('#chatForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isLoggedIn()) { toast('Login dulu untuk mengobrol', true); return; }
+  const input = $('#chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgs = getMessages(currentChannelId);
+  msgs.push({
+    id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    username: session.username, name: session.name, role: session.role, text, ts: Date.now()
+  });
+  saveMessages(currentChannelId, msgs);
+  input.value = '';
+  lastChatJson = localStorage.getItem('kf_chat_' + currentChannelId) || '';
+  renderChat();
+});
+
+document.addEventListener('click', (e) => {
+  const chEl = e.target.closest('[data-channel]');
+  if (chEl && !e.target.closest('[data-del-ch]')) {
+    currentChannelId = chEl.getAttribute('data-channel');
+    localStorage.setItem('kf_current_channel', currentChannelId);
+    renderChannels(); renderChat();
+    lastChatJson = localStorage.getItem('kf_chat_' + currentChannelId) || '';
+    return;
+  }
+  const delCh = e.target.getAttribute && e.target.getAttribute('data-del-ch');
+  if (delCh) {
+    if (!isAdminUser()) return;
+    const chs = getChannels();
+    if (chs.length <= 1) { toast('Minimal 1 saluran', true); return; }
+    if (!confirm('Hapus saluran ini beserta pesannya?')) return;
+    saveChannels(chs.filter(c => c.id !== delCh));
+    localStorage.removeItem('kf_chat_' + delCh);
+    if (currentChannelId === delCh) {
+      currentChannelId = getChannels()[0].id;
+      localStorage.setItem('kf_current_channel', currentChannelId);
+    }
+    renderChannels(); renderChat();
+    toast('Saluran dihapus');
+  }
+});
+
+$('#addChannelBtn').addEventListener('click', () => {
+  if (!isAdminUser()) { toast('Hanya admin bisa menambah saluran', true); return; }
+  const name = prompt('Nama saluran baru (tanpa #):');
+  if (!name) return;
+  const clean = name.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-');
+  if (!clean) { toast('Nama tidak valid', true); return; }
+  const channels = getChannels();
+  if (channels.find(c => c.id === clean)) { toast('Saluran sudah ada', true); return; }
+  channels.push({ id: clean, name: clean, desc: 'Saluran baru' });
+  saveChannels(channels);
+  renderChannels();
+  toast('Saluran #' + clean + ' ditambahkan');
+});
+
+/* =====================================================================
+   CALL UI ACTIONS
+   ===================================================================== */
+$('#startCallBtn').addEventListener('click', startCall);
+$('#joinVoiceBtn').addEventListener('click', () => { if (callState.active) openCallOverlay(); else startCall(); });
+$('#callCloseBtn').addEventListener('click', () => { if (confirm('Akhiri panggilan?')) closeCall(); });
+$('#endCallBtn').addEventListener('click', () => { closeCall(); toast('Panggilan berakhir'); });
+$('#toggleMicBtn').addEventListener('click', () => {
+  if (!callState.localStream) return;
+  callState.micMuted = !callState.micMuted;
+  callState.localStream.getAudioTracks().forEach(t => { t.enabled = !callState.micMuted; });
+  updateCallButtons();
+  toast(callState.micMuted ? '🎤 Mic dimatikan' : '🎤 Mic dinyalakan');
+});
+$('#toggleCamBtn').addEventListener('click', () => {
+  if (!callState.localStream) return;
+  callState.camOff = !callState.camOff;
+  callState.localStream.getVideoTracks().forEach(t => { t.enabled = !callState.camOff; });
+  renderCallVideos();
+  updateCallButtons();
+  toast(callState.camOff ? '📷 Kamera dimatikan' : '📷 Kamera dinyalakan');
+});
+
+window.addEventListener('beforeunload', () => {
+  if (callState.active) {
+    try { callState.channel && callState.channel.postMessage({ type: 'leave', from: session ? session.username : '' }); } catch (e) {}
+    if (callState.localStream) callState.localStream.getTracks().forEach(t => t.stop());
+  }
+});
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+let lastChatJson = '';
+let lastPollJson = '';
+let lastChannelsJson = '';
+
+(function init() {
+  seedMembers();
+  applySite();
+
+  const today = new Date();
+  const iso = today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+  $('#dateInput').value = iso;
+
+  session = loadSession();
+  renderHistory();
+  updateAuthUI();
+  renderGallery();
+
+  initStorage().then((ok) => console.log('[init] storage:', ok ? 'IndexedDB' : 'localStorage'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLogin();
+      closeEditMember();
+      lbClose();
+    }
+  });
+
+  lastChatJson = localStorage.getItem('kf_chat_' + currentChannelId) || '';
+  setInterval(() => {
+    if (!isLoggedIn()) return;
+    const json = localStorage.getItem('kf_chat_' + currentChannelId) || '';
+    if (json !== lastChatJson) { lastChatJson = json; renderChat(); }
+  }, 2000);
+
+  lastPollJson = localStorage.getItem('kf_polls') || '';
+  setInterval(() => {
+    if (!isLoggedIn()) return;
+    const json = localStorage.getItem('kf_polls') || '';
+    if (json !== lastPollJson) { lastPollJson = json; renderPolls(); }
+  }, 2500);
+
+  lastChannelsJson = localStorage.getItem('kf_channels') || '';
+  setInterval(() => {
+    const json = localStorage.getItem('kf_channels') || '';
+    if (json !== lastChannelsJson) { lastChannelsJson = json; renderChannels(); renderChat(); }
+  }, 3000);
+})();
+</script>
+</body>
+</html>
